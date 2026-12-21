@@ -400,9 +400,73 @@ rules:
     ]
   },
   {
+    id: "realtime-deploy",
+    tag: "P7",
+    kicker: "Module 9 • Real-Time Deployment Guide",
+    title: "Step-by-Step: Deploy AI Agents for Real-Time DevOps",
+    subtitle: "How to deploy the reference DevOps AI Agent (devops-ai-agent/) into your real Kubernetes + Prometheus Alertmanager infrastructure.",
+    diagramId: "gitops",
+    concepts: [
+      { title: "Step 1: Docker Build", body: "Build and push devops-ai-agent/Dockerfile to ECR/GCR/Docker Hub and test locally with DEMO_MODE=true." },
+      { title: "Step 2: Read-Only RBAC", body: "Create namespace ai-ops and apply k8s-rbac.yaml so the agent only has get, list, watch permissions." },
+      { title: "Step 3: Secrets & Probes", body: "Store OPENAI_API_KEY in a K8s Secret, set DEMO_MODE=false, and configure /health readiness/liveness probes." },
+      { title: "Step 4: Real-Time Alerts", body: "Point Prometheus Alertmanager webhook_configs to http://devops-ai-agent.ai-ops.svc.cluster.local:8000/webhook/alertmanager." }
+    ],
+    codeBlocks: [
+      {
+        filename: "k8s-deployment.yaml (Deploy DevOps AI Agent in K8s)",
+        code: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-ai-agent
+  namespace: ai-ops
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-ai-agent
+  template:
+    metadata:
+      labels:
+        app: devops-ai-agent
+    spec:
+      serviceAccountName: devops-ai-agent-ro
+      containers:
+        - name: agent
+          image: <your-registry>/devops-ai-agent:v1.0.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DEMO_MODE
+              value: "false"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-agent-secrets
+                  key: OPENAI_API_KEY
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }`
+      },
+      {
+        filename: "alertmanager-webhook.yaml (Real-Time Trigger)",
+        code: `receivers:
+  - name: ai-triage-agent
+    webhook_configs:
+      - url: "http://devops-ai-agent.ai-ops.svc.cluster.local:8000/webhook/alertmanager"
+        send_resolved: false`
+      }
+    ],
+    note: {
+      type: "success",
+      text: "Production Hardening: Route LLM calls through an LLM Gateway (LiteLLM), keep max_steps <= 5, trace tool calls with OpenTelemetry/Langfuse, and require Human-in-the-Loop approval on GitOps PRs."
+    }
+  },
+  {
     id: "interview",
     tag: "Q&A",
-    kicker: "Module 9 • Career & Interview Prep",
+    kicker: "Module 10 • Career & Interview Prep",
     title: "Interview Q&A: 'Did You Build an AI Agent? What Agent?'",
     subtitle: "Use standard industry names and clear 30-second scripts so HR and technical interviewers immediately understand your work.",
     concepts: [
