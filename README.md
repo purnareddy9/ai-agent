@@ -1,22 +1,12 @@
-# ai-agent — Agentic AI, MCP & DevOps Platform
+# ai-agent — Cloud & AI Engineering E-Learning Platform
 
 This repository contains:
-1. **`react-elearning/`** — A clean, interactive **React + Vite E-Learning Platform** (*Cloud & AI Engineering Academy*) with visual architecture diagrams, step-by-step Agentic AI simulator, LangGraph guide, and Interview Q&A.
-2. **`devops-ai-agent/`** — A **production-ready Python DevOps Incident Triage AI Agent** (FastAPI, ReAct tool-calling loop, Prometheus Alertmanager webhook, read-only Kubernetes RBAC, `FastMCP` server, and Docker).
+1. **`react-elearning/`** — Interactive **React + Vite E-Learning Platform** (*Cloud & AI Engineering Academy*) for learning Python, Kubernetes, LLMs, RAG, AI Agents, LangGraph, MCP, and Interview Q&A.
+2. **`devops-ai-agent/`** — Reference Python DevOps AI Agent & MCP Server code (`agent.py`, `tools.py`, `mcp_server.py`, `Dockerfile`, `k8s-rbac.yaml`) for deploying into your own Kubernetes / cloud infrastructure.
 3. **`index.html` / `styles.css` / `app.js`** — Standalone static HTML version of the learning guide.
 
-## Deploy on Render
+## Deploy E-Learning Website on Render
 
-### Option A: Render Blueprint (Deploys both apps automatically)
-1. Go to [Render](https://render.com) → **New +** → **Blueprint**.
+1. Go to [Render](https://render.com) → **New +** → **Blueprint** (or **Static Site**).
 2. Connect `https://github.com/purnareddy9/ai-agent`.
-3. Render reads `render.yaml` and deploys:
-   - `cloud-ai-academy` (React E-Learning Static Site)
-   - `devops-ai-agent` (Python FastAPI Docker Web Service — add `OPENAI_API_KEY` when prompted)
-
-### Option B: Test the DevOps AI Agent API
-```bash
-curl -X POST https://<your-agent-url>.onrender.com/triage \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Why is payment-api crashing?", "namespace": "default"}'
-```
+3. Render reads `render.yaml` and deploys **`cloud-ai-academy`** (`react-elearning` static site).
