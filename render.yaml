@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: cloud-ai-academy
+    runtime: static
+    rootDir: react-elearning
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: devops-ai-agent
+    runtime: docker
+    rootDir: devops-ai-agent
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEMO_MODE
+        value: "true"

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Agentic AI, MCP &amp; Kubernetes — Interactive Visual Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button type="button" id="menu-toggle" class="btn menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <span class="brand-badge">AI</span>
+      <span>Agentic AI &amp; MCP for DevOps</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="progress-pill" title="Your saved learning progress">
+        <span id="progress-text">0/7 Modules</span>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <button type="button" id="theme-toggle" class="btn">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Course Modules">
+      <p class="sidebar-title">Priority Roadmap</p>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#mod-0"><span class="nav-tag">P0</span> Python Basics</a></li>
+        <li><a class="nav-link" href="#mod-1"><span class="nav-tag">P1</span> Docker &amp; Kubernetes</a></li>
+        <li><a class="nav-link" href="#mod-2"><span class="nav-tag">P2</span> LLM APIs &amp; Tools</a></li>
+        <li><a class="nav-link" href="#mod-3"><span class="nav-tag">P3</span> RAG for Runbooks</a></li>
+        <li><a class="nav-link" href="#mod-4"><span class="nav-tag">P4</span> Building AI Agents</a></li>
+        <li><a class="nav-link" href="#mod-langgraph"><span class="nav-tag">P4+</span> LangGraph</a></li>
+        <li><a class="nav-link" href="#mod-5"><span class="nav-tag">P5</span> MCP Deep Dive</a></li>
+        <li><a class="nav-link" href="#mod-6"><span class="nav-tag">P6</span> DevOps &amp; K8s Prod</a></li>
+        <li><a class="nav-link" href="#mod-interview"><span class="nav-tag">💼</span> Interview Q&amp;A</a></li>
+        <li><a class="nav-link" href="#quiz"><span class="nav-tag">✓</span> Knowledge Check</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-eyebrow">Zero-to-Production Interactive Field Guide</div>
+        <h1>Learn Agentic AI, MCP &amp; Kubernetes from Scratch</h1>
+        <p>
+          Designed for beginners with <strong>no Python background</strong>. Follow the priority order below—each module includes visual architecture diagrams, plain-English explanations, and copy-paste Python examples tailored for Cloud &amp; DevOps engineers.
+        </p>
+        <div class="pill-row">
+          <span class="pill">🐍 Python from Zero</span>
+          <span class="pill">☸️ Kubernetes &amp; RBAC</span>
+          <span class="pill">🤖 Step-by-Step AI Agents</span>
+          <span class="pill">🔌 Model Context Protocol (MCP)</span>
+          <span class="pill">📊 7 Visual Diagrams</span>
+        </div>
+      </section>
+
+      <!-- MODULE 0: PYTHON BASICS -->
+      <section id="mod-0" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 0 • Foundation</div>
+            <h2>Python Basics for AI &amp; DevOps</h2>
+            <p class="module-sub">Skip web frameworks and heavy math. Learn only the 20% of Python used in 95% of AI Agents &amp; MCP servers.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-0"> Mark Complete
+          </label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="card">
+            <h3>1. Variables &amp; Types</h3>
+            <p>Store text (<code>str</code>), numbers (<code>int</code>), and flags (<code>bool</code>). Everything from API keys to pod counts uses these.</p>
+          </div>
+          <div class="card">
+            <h3>2. Dicts &amp; Lists (= JSON)</h3>
+            <p>Kubernetes YAML/JSON and LLM API responses map directly to Python <code>dict</code> (key-value) and <code>list</code> (arrays).</p>
+          </div>
+          <div class="card">
+            <h3>3. Loops (<code>for</code> / <code>while</code>)</h3>
+            <p><code>for</code> loops scan every pod in a list. <code>while</code> loops power AI Agents until a task is finished.</p>
+          </div>
+          <div class="card">
+            <h3>4. Functions &amp; <code>try/except</code></h3>
+            <p>Functions become <strong>Agent Tools</strong>. <code>try/except</code> stops your script from crashing when an API times out.</p>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 1 — How JSON / Kubernetes Data Maps to Python</div>
+          <svg class="diagram-svg" viewBox="0 0 760 190" role="img" aria-label="Diagram mapping JSON objects and arrays to Python dictionaries and lists">
+            <rect x="10" y="20" width="220" height="150" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="120" y="45" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">JSON / API Response</text>
+            <text x="26" y="75" fill="currentColor" font-family="monospace" font-size="12">{</text>
+            <text x="38" y="95" fill="currentColor" font-family="monospace" font-size="12">"pod": "api-1",</text>
+            <text x="38" y="115" fill="currentColor" font-family="monospace" font-size="12">"restarts": 5,</text>
+            <text x="38" y="135" fill="currentColor" font-family="monospace" font-size="12">"ports": [80, 443]</text>
+            <text x="26" y="155" fill="currentColor" font-family="monospace" font-size="12">}</text>
+
+            <path d="M 240 95 L 295 95" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="267" y="83" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="700">json.loads()</text>
+
+            <rect x="305" y="20" width="215" height="150" rx="10" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <text x="412" y="45" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Python Dict &amp; List</text>
+            <text x="320" y="80" fill="currentColor" font-family="monospace" font-size="12">data["pod"] → "api-1"</text>
+            <text x="320" y="108" fill="currentColor" font-family="monospace" font-size="12">data["restarts"] → 5</text>
+            <text x="320" y="136" fill="currentColor" font-family="monospace" font-size="12">data["ports"][0] → 80</text>
+
+            <path d="M 530 95 L 575 95" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <rect x="585" y="35" width="165" height="120" rx="10" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="667" y="65" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Agent Decision</text>
+            <text x="667" y="95" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">if data["restarts"] &gt; 3:</text>
+            <text x="667" y="118" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">inspect_pod("api-1")</text>
+
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>01_python_basics.py — All the Python you need to start</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import json
+
+# 1. Variables
+cluster_name = "prod-eks-01"   # string (text)
+max_restarts = 3               # int (number)
+is_production = True           # bool (True/False)
+
+# 2. List of Dictionaries (just like Kubernetes API JSON!)
+pods = [
+    {"name": "auth-api", "status": "Running", "restarts": 0},
+    {"name": "payment-api", "status": "CrashLoopBackOff", "restarts": 6},
+]
+
+# 3. Function with type hints + error handling
+def find_unhealthy_pods(pod_list: list[dict], threshold: int) -> list[str]:
+    unhealthy = []
+    for pod in pod_list:
+        if pod["restarts"] > threshold or pod["status"] != "Running":
+            unhealthy.append(pod["name"])
+    return unhealthy
+
+# 4. Run it safely
+try:
+    bad_pods = find_unhealthy_pods(pods, max_restarts)
+    print("Failing pods:", json.dumps(bad_pods))
+except KeyError as err:
+    print(f"Missing expected field in pod data: {err}")</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>Next Python skill to pick up:</strong> Virtual environments (<code>python -m venv .venv</code>), installing packages (<code>pip install httpx pydantic</code>), and reading API keys from environment variables using <code>os.getenv("OPENAI_API_KEY")</code>.
+        </div>
+      </section>
+
+      <!-- MODULE 1: DOCKER & KUBERNETES -->
+      <section id="mod-1" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 1 • Cloud Foundation</div>
+            <h2>Docker &amp; Kubernetes Essentials for AI</h2>
+            <p class="module-sub">Understand where your AI Agents and MCP servers run—and how to give them safe, read-only cluster access.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-1"> Mark Complete
+          </label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="card">
+            <h3>Docker Container</h3>
+            <p>Packages your Python agent + libraries into one portable image so it runs identically on your laptop and in the cloud.</p>
+          </div>
+          <div class="card">
+            <h3>Pod &amp; Deployment</h3>
+            <p>A <strong>Pod</strong> runs your container. A <strong>Deployment</strong> keeps it alive and restarts it if it crashes.</p>
+          </div>
+          <div class="card">
+            <h3>ConfigMap &amp; Secret</h3>
+            <p>Store non-sensitive prompts/URLs in <code>ConfigMap</code> and LLM API keys in <code>Secret</code>.</p>
+          </div>
+          <div class="card">
+            <h3>RBAC (Least Privilege)</h3>
+            <p>Bind your AI Agent's <code>ServiceAccount</code> to a <strong>read-only</strong> <code>ClusterRole</code> (<code>get</code>, <code>list</code>, <code>watch</code>—no <code>delete</code>!).</p>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 2 — Safe Read-Only Kubernetes Access for AI Agents</div>
+          <svg class="diagram-svg" viewBox="0 0 760 180" role="img" aria-label="Kubernetes RBAC diagram showing AI Agent Pod using a read-only ServiceAccount to query the K8s API Server">
+            <rect x="15" y="35" width="180" height="110" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="105" y="65" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">AI Agent / MCP Pod</text>
+            <text x="105" y="90" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">ServiceAccount:</text>
+            <text x="105" y="110" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-size="11">ai-readonly-sa</text>
+
+            <path d="M 195 90 L 290 90" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="242" y="78" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="700">Token Auth</text>
+
+            <rect x="300" y="35" width="190" height="110" rx="10" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="395" y="65" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">K8s RBAC Check</text>
+            <text x="395" y="92" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">ALLOW: get, list, watch</text>
+            <text x="395" y="115" text-anchor="middle" fill="#f87171" font-family="monospace" font-size="11">DENY: delete, patch, exec</text>
+
+            <path d="M 490 90 L 570 90" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="580" y="35" width="165" height="110" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="662" y="75" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">K8s API Server</text>
+            <text x="662" y="100" text-anchor="middle" fill="currentColor" font-size="11">Pods, Logs, Events</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>agent.py — Render-ready Python AI Agent (FastAPI + Tool Calling)</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import os
+import json
+import uvicorn
+from fastapi import FastAPI
+from pydantic import BaseModel
+from openai import OpenAI
+
+app = FastAPI(title="DevOps AI Agent")
+client = OpenAI()  # Reads OPENAI_API_KEY from Render Environment Variables
+
+# 1. A safe tool the agent can call
+def check_cluster_health(namespace: str = "default") -> str:
+    return f"Namespace '{namespace}': 3/3 pods Running, 0 restarts."
+
+TOOLS_MAP = {"check_cluster_health": check_cluster_health}
+TOOL_SCHEMAS = [{
+    "type": "function",
+    "function": {
+        "name": "check_cluster_health",
+        "description": "Check pod health in a Kubernetes namespace",
+        "parameters": {
+            "type": "object",
+            "properties": {"namespace": {"type": "string"}},
+            "required": ["namespace"],
+        },
+    },
+}]
+
+class AskRequest(BaseModel):
+    question: str
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/ask")
+def ask_agent(req: AskRequest):
+    messages = [
+        {"role": "system", "content": "You are a helpful DevOps SRE agent."},
+        {"role": "user", "content": req.question},
+    ]
+    for _ in range(4):
+        resp = client.chat.completions.create(
+            model="gpt-4o-mini", messages=messages, tools=TOOL_SCHEMAS, temperature=0
+        )
+        msg = resp.choices[0].message
+        messages.append(msg)
+        if not msg.tool_calls:
+            return {"answer": msg.content}
+        for call in msg.tool_calls:
+            args = json.loads(call.function.arguments)
+            result = TOOLS_MAP[call.function.name](**args)
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+    return {"answer": "Reached max steps."}
+
+if __name__ == "__main__":
+    # Render injects PORT automatically (default 8000 locally)
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port)</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>requirements.txt — Python packages for Render</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>fastapi==0.115.0
+uvicorn==0.30.6
+openai==1.51.0</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>Dockerfile — Package your Python AI Agent</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "agent.py"]</code></pre>
+        </div>
+
+        <div class="callout success">
+          <strong>Deploy on Render (Step-by-Step):</strong><br>
+          1. Push <code>agent.py</code>, <code>requirements.txt</code>, and <code>Dockerfile</code> to a GitHub repo.<br>
+          2. Log in to <strong>Render.com</strong> → click <strong>New +</strong> → <strong>Web Service</strong> → connect your GitHub repo.<br>
+          3. Set <strong>Language / Runtime</strong> to <strong>Docker</strong> (Render auto-detects your <code>Dockerfile</code>).<br>
+          4. Under <strong>Environment Variables</strong>, add <code>OPENAI_API_KEY</code> = your key.<br>
+          5. Set <strong>Health Check Path</strong> to <code>/health</code> and click <strong>Deploy Web Service</strong>.<br>
+          6. Once live, test it: <code>curl -X POST https://your-app.onrender.com/ask -H "Content-Type: application/json" -d "{\"question\":\"Is prod healthy?\"}"</code>
+        </div>
+      </section>
+
+      <!-- MODULE 2: LLM APIS & TOOL CALLING -->
+      <section id="mod-2" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 2 • Core AI Engineering</div>
+            <h2>LLM APIs, Structured Outputs &amp; Tool Calling</h2>
+            <p class="module-sub">Turn an LLM from a chat toy into a reliable software component that returns JSON and calls Python functions.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-2"> Mark Complete
+          </label>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 3 — How Tool Calling Actually Works (The LLM Never Runs Code Directly!)</div>
+          <svg class="diagram-svg" viewBox="0 0 760 190" role="img" aria-label="Tool calling flow between Python App, LLM API, and Kubernetes">
+            <rect x="15" y="25" width="165" height="140" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="97" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Your Python App</text>
+            <text x="97" y="85" text-anchor="middle" fill="currentColor" font-size="11">1. Sends prompt +</text>
+            <text x="97" y="103" text-anchor="middle" fill="currentColor" font-size="11">list of tool schemas</text>
+            <text x="97" y="135" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">3. Runs Python tool!</text>
+
+            <path d="M 180 65 L 295 65" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="237" y="54" text-anchor="middle" fill="#22d3ee" font-size="11">"Why is api-1 down?"</text>
+
+            <path d="M 295 125 L 180 125" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="237" y="114" text-anchor="middle" fill="#fbbf24" font-size="11">call: get_logs("api-1")</text>
+
+            <rect x="305" y="25" width="175" height="140" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/>
+            <text x="392" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">LLM (Brain)</text>
+            <text x="392" y="85" text-anchor="middle" fill="currentColor" font-size="11">Decides WHICH tool</text>
+            <text x="392" y="103" text-anchor="middle" fill="currentColor" font-size="11">to call &amp; arguments.</text>
+            <text x="392" y="135" text-anchor="middle" fill="currentColor" font-size="11">4. Writes final RCA</text>
+
+            <path d="M 480 95 L 570 95" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="580" y="25" width="165" height="140" rx="10" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="662" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">K8s / Cloud Tool</text>
+            <text x="662" y="90" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">get_logs("api-1")</text>
+            <text x="662" y="118" text-anchor="middle" fill="currentColor" font-size="11">Returns real logs</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>02_structured_output.py — Force JSON output with Pydantic</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>from pydantic import BaseModel
+from openai import OpenAI
+
+client = OpenAI()  # Reads OPENAI_API_KEY from environment
+
+class IncidentReport(BaseModel):
+    pod_name: str
+    root_cause: str
+    severity: str
+    suggested_fix: str
+
+log_snippet = "Error: OOMKilled - Container exceeded 256Mi memory limit"
+
+response = client.beta.chat.completions.parse(
+    model="gpt-4o-mini",
+    temperature=0,  # 0 = deterministic, best for DevOps
+    messages=[
+        {"role": "system", "content": "You are a Kubernetes SRE. Analyze the log."},
+        {"role": "user", "content": log_snippet},
+    ],
+    response_format=IncidentReport,
+)
+
+report = response.choices[0].message.parsed
+print(report.model_dump_json(indent=2))</code></pre>
+        </div>
+      </section>
+
+      <!-- MODULE 3: RAG FOR RUNBOOKS -->
+      <section id="mod-3" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 3 • Grounding AI</div>
+            <h2>RAG for Infrastructure &amp; Runbooks</h2>
+            <p class="module-sub">Retrieval-Augmented Generation (RAG) stops hallucinations by feeding your actual runbooks and Helm docs into the prompt.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-3"> Mark Complete
+          </label>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 4 — RAG Pipeline for DevOps Runbooks</div>
+          <svg class="diagram-svg" viewBox="0 0 760 175" role="img" aria-label="RAG pipeline showing runbooks chunked into vectors, searched by query, and passed to LLM">
+            <rect x="10" y="25" width="150" height="120" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="85" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. Runbooks</text>
+            <text x="85" y="80" text-anchor="middle" fill="currentColor" font-size="11">Markdown docs,</text>
+            <text x="85" y="98" text-anchor="middle" fill="currentColor" font-size="11">postmortems, Helm</text>
+
+            <path d="M 160 85 L 205 85" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="215" y="25" width="160" height="120" rx="10" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <text x="295" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. Vector DB</text>
+            <text x="295" y="80" text-anchor="middle" fill="currentColor" font-size="11">Chunks stored as</text>
+            <text x="295" y="98" text-anchor="middle" fill="currentColor" font-size="11">number embeddings</text>
+            <text x="295" y="120" text-anchor="middle" fill="#22d3ee" font-size="11">(Chroma / Qdrant)</text>
+
+            <path d="M 375 85 L 420 85" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="430" y="25" width="150" height="120" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/>
+            <text x="505" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Top-K Match</text>
+            <text x="505" y="82" text-anchor="middle" fill="currentColor" font-size="11">Finds exact</text>
+            <text x="505" y="100" text-anchor="middle" fill="currentColor" font-size="11">"OOMKilled Runbook"</text>
+
+            <path d="M 580 85 L 620 85" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="630" y="25" width="120" height="120" rx="10" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="690" y="65" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">4. Grounded</text>
+            <text x="690" y="85" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">LLM Answer</text>
+            <text x="690" y="112" text-anchor="middle" fill="#34d399" font-size="11">Cites runbook!</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>03_rag_runbook.py — Search local runbooks with ChromaDB</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import chromadb
+
+# 1. Create an in-memory vector database
+chroma = chromadb.Client()
+collection = chroma.create_collection(name="sre_runbooks")
+
+# 2. Index your team's runbooks
+collection.add(
+    documents=[
+        "Runbook RB-101: If payment-api hits OOMKilled, check memory limits in values.yaml and bump to 512Mi.",
+        "Runbook RB-204: If CoreDNS times out, inspect kube-system coredns pods and node conntrack table.",
+    ],
+    ids=["rb-101", "rb-204"],
+)
+
+# 3. Query by meaning (semantic search)
+results = collection.query(query_texts=["payment service ran out of RAM"], n_results=1)
+print("Matched Runbook:", results["documents"][0][0])</code></pre>
+        </div>
+      </section>
+
+      <!-- MODULE 4: STEP-BY-STEP AI AGENTS -->
+      <section id="mod-4" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 4 • Agentic AI</div>
+            <h2>Step-by-Step Approach to Building AI Agents</h2>
+            <p class="module-sub">An AI Agent is simply an LLM inside a <code>while</code> loop with tools, memory, and safety guardrails.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-4"> Mark Complete
+          </label>
+        </div>
+
+        <div class="sim-box">
+          <div class="sim-controls">
+            <strong>Interactive Simulator: Watch the ReAct Agent Loop</strong>
+            <div>
+              <button type="button" id="sim-next" class="btn btn-primary">Next Step →</button>
+              <button type="button" id="sim-reset" class="btn">Reset</button>
+            </div>
+          </div>
+          <div class="sim-steps">
+            <div class="sim-node">1. Observe Alert</div>
+            <div class="sim-node">2. Think (LLM)</div>
+            <div class="sim-node">3. Act (Tool Call)</div>
+            <div class="sim-node">4. Verify Context</div>
+            <div class="sim-node">5. Human Approval</div>
+            <div class="sim-node">6. Final Action</div>
+          </div>
+          <div id="sim-log" class="sim-log">Click 'Next Step' to watch how an AI Agent investigates a crashing Kubernetes pod step-by-step.</div>
+        </div>
+
+        <h3>The 6-Step Blueprint to Build Any AI Agent</h3>
+        <div class="accordion">
+          <details open>
+            <summary>Step 1: Define a Narrow Goal &amp; Read-Only Tools First</summary>
+            <div class="details-body">
+              Never start by building a "do-everything DevOps agent." Start with one job: e.g., <em>"Investigate CrashLoopBackOff pods."</em> Give it 2–3 read-only Python functions: <code>get_pod_logs()</code> and <code>get_pod_events()</code>.
+            </div>
+          </details>
+          <details>
+            <summary>Step 2: Write a Strict System Prompt</summary>
+            <div class="details-body">
+              Tell the LLM its role, rules, and boundaries: <em>"You are a Kubernetes SRE. Only state facts observed from tool outputs. Never guess pod names."</em>
+            </div>
+          </details>
+          <details>
+            <summary>Step 3: Build the ReAct <code>while</code> Loop</summary>
+            <div class="details-body">
+              Send messages to the LLM → if it requests a tool call, run that Python function → append the tool result to <code>messages</code> → repeat until the LLM gives a final answer.
+            </div>
+          </details>
+          <details>
+            <summary>Step 4: Add a Max-Steps Guardrail</summary>
+            <div class="details-body">
+              Always set <code>max_steps = 6</code> on your loop! Without it, a confused agent can loop forever and burn your API budget.
+            </div>
+          </details>
+          <details>
+            <summary>Step 5: Add Human-in-the-Loop (HITL) for Mutations</summary>
+            <div class="details-body">
+              Before restarting a pod, scaling a deployment, or opening a PR, pause the loop and ask a human (CLI prompt or Slack button) to approve.
+            </div>
+          </details>
+          <details>
+            <summary>Step 6: Upgrade to a Framework Only When Needed</summary>
+            <div class="details-body">
+              Once you understand the 40-line loop below, adopt <strong>LangGraph</strong> (for stateful workflows with pause/resume) or official Agent SDKs.
+            </div>
+          </details>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>04_pure_python_agent.py — Complete 40-line Agent Loop (No Framework!)</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import json
+from openai import OpenAI
+
+client = OpenAI()
+
+# Step 1: Define safe, read-only Python tools
+def get_pod_logs(pod_name: str) -> str:
+    # In real life, call kubernetes Python SDK or subprocess `kubectl logs`
+    return f"Logs for {pod_name}: FATAL MemoryError - OOMKilled at 256Mi"
+
+TOOLS_MAP = {"get_pod_logs": get_pod_logs}
+TOOL_SCHEMAS = [{
+    "type": "function",
+    "function": {
+        "name": "get_pod_logs",
+        "description": "Fetch recent logs for a Kubernetes pod",
+        "parameters": {
+            "type": "object",
+            "properties": {"pod_name": {"type": "string"}},
+            "required": ["pod_name"],
+        },
+    },
+}]
+
+# Step 2 & 3: The Agent Loop with Step 4 (max_steps guardrail)
+def run_agent(user_goal: str, max_steps: int = 5):
+    messages = [
+        {"role": "system", "content": "You are a K8s SRE. Use tools before answering."},
+        {"role": "user", "content": user_goal},
+    ]
+
+    for step in range(max_steps):
+        resp = client.chat.completions.create(
+            model="gpt-4o-mini", messages=messages, tools=TOOL_SCHEMAS, temperature=0
+        )
+        msg = resp.choices[0].message
+        messages.append(msg)
+
+        if not msg.tool_calls:
+            return msg.content  # Agent finished!
+
+        for call in msg.tool_calls:
+            args = json.loads(call.function.arguments)
+            result = TOOLS_MAP[call.function.name](**args)
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+
+    return "Stopped: reached max_steps limit."
+
+print(run_agent("Why is pod payment-api-7d9f crashing?"))</code></pre>
+        </div>
+      </section>
+
+      <!-- MODULE 5: MCP DEEP DIVE -->
+      <section id="mod-5" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 5 • Standardizing Tools</div>
+            <h2>MCP (Model Context Protocol) Deep Dive</h2>
+            <p class="module-sub">Think of MCP as <strong>USB-C for AI</strong>: write your Kubernetes/AWS/GitHub tools once, and plug them into any AI client or agent.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-5"> Mark Complete
+          </label>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 6 — MCP Architecture (Host, Client &amp; DevOps MCP Servers)</div>
+          <svg class="diagram-svg" viewBox="0 0 760 190" role="img" aria-label="MCP architecture connecting an AI Host/Client to Kubernetes, GitHub, and Prometheus MCP servers">
+            <rect x="15" y="45" width="180" height="100" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="105" y="78" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">MCP Host + Client</text>
+            <text x="105" y="102" text-anchor="middle" fill="currentColor" font-size="11">IDE, Chat App, or</text>
+            <text x="105" y="118" text-anchor="middle" fill="currentColor" font-size="11">Your Python Agent</text>
+
+            <path d="M 195 70 L 315 45" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 195 95 L 315 95" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 195 120 L 315 145" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="255" y="38" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="700">stdio / HTTP</text>
+
+            <rect x="325" y="18" width="190" height="44" rx="8" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="420" y="45" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">K8s MCP Server</text>
+
+            <rect x="325" y="73" width="190" height="44" rx="8" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="420" y="100" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">GitHub MCP Server</text>
+
+            <rect x="325" y="128" width="190" height="44" rx="8" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="420" y="155" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Prometheus MCP Server</text>
+
+            <path d="M 515 40 L 580 40" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 515 95 L 580 95" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 515 150 L 580 150" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="590" y="20" width="155" height="150" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="667" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3 MCP Primitives</text>
+            <text x="667" y="85" text-anchor="middle" fill="#34d399" font-size="11">• Tools (actions)</text>
+            <text x="667" y="110" text-anchor="middle" fill="#22d3ee" font-size="11">• Resources (data)</text>
+            <text x="667" y="135" text-anchor="middle" fill="#fbbf24" font-size="11">• Prompts (templates)</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>05_k8s_mcp_server.py — Build a Kubernetes MCP Server in 20 lines</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>import subprocess
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("kubernetes-readonly")
+
+@mcp.tool()
+def list_pods(namespace: str = "default") -> str:
+    """List all pods and their status in a Kubernetes namespace."""
+    result = subprocess.run(
+        ["kubectl", "get", "pods", "-n", namespace, "-o", "wide"],
+        capture_output=True, text=True, check=False
+    )
+    return result.stdout or result.stderr
+
+@mcp.tool()
+def get_pod_logs(pod_name: str, namespace: str = "default", tail: int = 30) -> str:
+    """Fetch the last N lines of logs from a pod (read-only)."""
+    result = subprocess.run(
+        ["kubectl", "logs", pod_name, "-n", namespace, f"--tail={tail}"],
+        capture_output=True, text=True, check=False
+    )
+    return result.stdout or result.stderr
+
+if __name__ == "__main__":
+    mcp.run()  # Runs over stdio for local AI clients</code></pre>
+        </div>
+      </section>
+
+      <!-- MODULE 6: PRODUCTION DEVOPS & K8S -->
+      <section id="mod-6" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 6 • Production Architecture</div>
+            <h2>Production Agentic AI on Kubernetes</h2>
+            <p class="module-sub">Never let an AI agent run <code>kubectl apply</code> directly in production. Use GitOps Pull Requests, RBAC, and Observability.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-6"> Mark Complete
+          </label>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram 7 — Safe Production GitOps Agentic Pipeline</div>
+          <svg class="diagram-svg" viewBox="0 0 760 175" role="img" aria-label="Production GitOps pipeline where Agent opens a Pull Request, human approves, and ArgoCD deploys to Kubernetes">
+            <rect x="10" y="40" width="135" height="95" rx="10" fill="none" stroke="#f87171" stroke-width="2"/>
+            <text x="77" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">1. Alert Fires</text>
+            <text x="77" y="100" text-anchor="middle" fill="currentColor" font-size="11">Prometheus /</text>
+            <text x="77" y="116" text-anchor="middle" fill="currentColor" font-size="11">Alertmanager</text>
+
+            <path d="M 145 87 L 185 87" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="195" y="40" width="160" height="95" rx="10" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <text x="275" y="70" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2. Triage Agent</text>
+            <text x="275" y="95" text-anchor="middle" fill="currentColor" font-size="11">Reads K8s via MCP</text>
+            <text x="275" y="113" text-anchor="middle" fill="currentColor" font-size="11">+ Runbooks (RAG)</text>
+
+            <path d="M 355 87 L 395 87" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="405" y="40" width="160" height="95" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/>
+            <text x="485" y="70" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">3. GitOps PR</text>
+            <text x="485" y="95" text-anchor="middle" fill="currentColor" font-size="11">Agent opens PR</text>
+            <text x="485" y="113" text-anchor="middle" fill="#fbbf24" font-size="11">Human Reviews!</text>
+
+            <path d="M 565 87 L 605 87" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="615" y="40" width="135" height="95" rx="10" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="682" y="70" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">4. ArgoCD Sync</text>
+            <text x="682" y="95" text-anchor="middle" fill="currentColor" font-size="11">Safe rollout to</text>
+            <text x="682" y="113" text-anchor="middle" fill="currentColor" font-size="11">Kubernetes</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>k8s-readonly-rbac.yaml — Least-privilege RBAC for your MCP Server Pod</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-k8s-readonly
+  namespace: ai-ops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: mcp-k8s-readonly-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events", "services"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: mcp-k8s-readonly-binding
+subjects:
+  - kind: ServiceAccount
+    name: mcp-k8s-readonly
+    namespace: ai-ops
+roleRef:
+  kind: ClusterRole
+  name: mcp-k8s-readonly-role
+  apiGroup: rbac.authorization.k8s.io</code></pre>
+        </div>
+
+        <div class="callout success">
+          <strong>Production Checklist:</strong> (1) Put an <strong>LLM Gateway</strong> like LiteLLM in front of your agents for rate limits &amp; cost tracking, (2) Trace every tool call with <strong>OpenTelemetry / Langfuse</strong>, and (3) Use <strong>vLLM</strong> or <strong>Ollama</strong> on GPU nodes if data must stay inside your cluster.
+        </div>
+      </section>
+
+      <!-- LANGGRAPH EXPLAINED -->
+      <section id="mod-langgraph" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Priority 4+ • Agent Framework</div>
+            <h2>What is LangGraph? (Stateful Agent Workflows)</h2>
+            <p class="module-sub">Instead of writing a messy <code>while</code> loop for complex workflows, LangGraph lets you model your AI Agent as a flowchart (Graph) with memory and pause/resume.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-langgraph"> Mark Complete
+          </label>
+        </div>
+
+        <div class="concept-grid">
+          <div class="card">
+            <h3>1. State (Shared Memory)</h3>
+            <p>A Python <code>TypedDict</code> passed from step to step—holds the pod name, logs, diagnosis, and approval flag.</p>
+          </div>
+          <div class="card">
+            <h3>2. Nodes (Steps / Tools)</h3>
+            <p>Each node is just a Python function (e.g., <code>fetch_logs</code>, <code>diagnose_llm</code>, <code>open_pr</code>) that updates the State.</p>
+          </div>
+          <div class="card">
+            <h3>3. Edges (Routing)</h3>
+            <p><strong>Conditional Edges</strong> act like <code>if/else</code>: if severity is high, route to Human Approval; otherwise finish.</p>
+          </div>
+          <div class="card">
+            <h3>4. Checkpointer (HITL)</h3>
+            <p>Saves the graph state to a DB so your agent can <strong>pause for hours</strong> waiting for a human to click Approve, then resume.</p>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Diagram — How a LangGraph Kubernetes Triage Graph Flows</div>
+          <svg class="diagram-svg" viewBox="0 0 760 190" role="img" aria-label="LangGraph state machine showing Start, Fetch Logs node, Diagnose node, Conditional Edge, Human Approval node, and End">
+            <rect x="10" y="65" width="90" height="50" rx="25" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <text x="55" y="95" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">START</text>
+
+            <path d="M 100 90 L 140 90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="150" y="55" width="130" height="70" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="215" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Node 1:</text>
+            <text x="215" y="105" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">fetch_logs()</text>
+
+            <path d="M 280 90 L 320 90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="330" y="55" width="135" height="70" rx="10" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="397" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Node 2:</text>
+            <text x="397" y="105" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">diagnose_llm()</text>
+
+            <path d="M 465 90 L 510 55" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="488" y="58" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">critical</text>
+
+            <path d="M 465 90 L 510 135" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="488" y="133" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">healthy</text>
+
+            <rect x="520" y="20" width="135" height="60" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/>
+            <text x="587" y="47" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Node 3 (HITL):</text>
+            <text x="587" y="65" text-anchor="middle" fill="#fbbf24" font-size="11">Human Approval</text>
+
+            <path d="M 655 50 L 685 80" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 520 135 L 680 105" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="680" y="75" width="70" height="45" rx="22" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="715" y="102" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">END</text>
+          </svg>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>06_langgraph_agent.py — Stateful DevOps Workflow with LangGraph</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code>from typing import TypedDict
+from langgraph.graph import StateGraph, END
+
+# 1. Define Shared State (passed between every node)
+class AgentState(TypedDict):
+    pod_name: str
+    logs: str
+    severity: str
+    summary: str
+
+# 2. Define Nodes (plain Python functions)
+def fetch_logs(state: AgentState) -> dict:
+    # Simulated kubectl logs
+    return {"logs": f"{state['pod_name']}: OOMKilled exit code 137"}
+
+def diagnose(state: AgentState) -> dict:
+    is_oom = "OOMKilled" in state["logs"]
+    return {
+        "severity": "critical" if is_oom else "low",
+        "summary": "Pod ran out of memory. Suggest increasing limit." if is_oom else "Healthy",
+    }
+
+def human_approval(state: AgentState) -> dict:
+    print(f"[PAUSE FOR APPROVAL] {state['summary']}")
+    return {"summary": state["summary"] + " (Approved for GitOps PR)"}
+
+# 3. Conditional Routing Function
+def route_by_severity(state: AgentState) -> str:
+    return "needs_approval" if state["severity"] == "critical" else "done"
+
+# 4. Wire the Graph
+graph = StateGraph(AgentState)
+graph.add_node("fetch_logs", fetch_logs)
+graph.add_node("diagnose", diagnose)
+graph.add_node("human_approval", human_approval)
+
+graph.set_entry_point("fetch_logs")
+graph.add_edge("fetch_logs", "diagnose")
+graph.add_conditional_edges("diagnose", route_by_severity, {
+    "needs_approval": "human_approval",
+    "done": END,
+})
+graph.add_edge("human_approval", END)
+
+app = graph.compile()
+result = app.invoke({"pod_name": "payment-api-7d9f", "logs": "", "severity": "", "summary": ""})
+print(result["summary"])</code></pre>
+        </div>
+      </section>
+
+      <!-- INTERVIEW Q&A & GENERIC NAMES -->
+      <section id="mod-interview" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Career &amp; Interview Prep</div>
+            <h2>Interview Q&amp;A: "Did You Build an AI Agent? What Agent?"</h2>
+            <p class="module-sub">Use standard industry names and clear 30-second scripts so HR and technical interviewers immediately understand what you built.</p>
+          </div>
+          <label class="complete-check">
+            <input type="checkbox" class="module-done" data-module="mod-interview"> Mark Complete
+          </label>
+        </div>
+
+        <h3>Generic Industry Names for AI Agents</h3>
+        <div class="concept-grid">
+          <div class="card">
+            <h3>By Pattern (How it works)</h3>
+            <p><strong>Tool-Calling Agent</strong>, <strong>ReAct Agent</strong> (Reason + Act), <strong>RAG Agent</strong>, <strong>Human-in-the-Loop (HITL) Agent</strong>, <strong>MCP-Enabled Agent</strong>, <strong>Multi-Agent System</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>By DevOps Role (What it does)</h3>
+            <p><strong>Incident Triage Agent</strong>, <strong>Kubernetes Diagnostics Agent</strong>, <strong>Log &amp; Root-Cause Analysis (RCA) Agent</strong>, <strong>GitOps Remediation Agent</strong>.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>1. What to tell HR / Non-Technical Recruiter (15-second answer)</summary>
+            <div class="details-body">
+              <em>"I built a <strong>Kubernetes Incident Triage Agent</strong> in Python. When a service crashes, instead of an engineer manually checking logs and runbooks across dashboards, the agent automatically gathers the logs, matches them to our runbooks, and posts a root-cause summary for approval."</em>
+            </div>
+          </details>
+          <details>
+            <summary>2. What to tell a Technical Interviewer ("What agent did you build?")</summary>
+            <div class="details-body">
+              <em>"I built a <strong>read-only ReAct / Tool-Calling Agent</strong> in Python using FastAPI and LangGraph—with cluster tools exposed via <strong>MCP</strong>. When a pod fails, it runs a bounded loop (<code>max_steps</code>) calling <code>get_pod_logs</code> and <code>get_events</code>, grounds the diagnosis against runbooks using RAG, and pauses at a <strong>Human-in-the-Loop</strong> gate before opening a GitOps Pull Request. It runs in Docker with a read-only Kubernetes <code>ServiceAccount</code>."</em>
+            </div>
+          </details>
+          <details>
+            <summary>3. If you USED an AI coding agent vs. BUILT one</summary>
+            <div class="details-body">
+              <em>"I use AI coding agents daily to accelerate writing Terraform, Kubernetes YAML, and Python—and on the engineering side, I've built custom <strong>Tool-Calling / MCP Agents</strong> in Python for automated log triage and cluster diagnostics."</em>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout">
+          <strong>The 3-Part Formula:</strong> Whenever you say "AI Agent" in an interview, always state: <strong>(1) Pattern</strong> (ReAct / Tool-Calling / LangGraph) + <strong>(2) Tools</strong> (K8s logs / MCP / RAG) + <strong>(3) Guardrail</strong> (Read-only RBAC + Human-in-the-Loop).
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE CHECK -->
+      <section id="quiz" class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Check Your Understanding</div>
+            <h2>Quick Knowledge Check</h2>
+            <p class="module-sub">Test what you just learned across Python, Agents, MCP, and Kubernetes.</p>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p>1. In Python, which data structures match Kubernetes JSON objects and arrays?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-btn" data-correct="true" data-explain="JSON objects map to Python dicts, and JSON arrays map to Python lists.">dict and list</button>
+            <button type="button" class="btn quiz-btn" data-correct="false" data-explain="Strings and integers are primitive values, not key-value containers.">str and int</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+          <p>2. Why should you set <code>max_steps</code> in an AI Agent's <code>while</code> loop?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-btn" data-correct="true" data-explain="It prevents infinite tool-calling loops and runaway API costs.">To prevent infinite loops &amp; high API cost</button>
+            <button type="button" class="btn quiz-btn" data-correct="false" data-explain="max_steps limits iterations, not model temperature.">To increase model creativity</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+          <p>3. What is the safest way for a DevOps AI Agent to fix a broken Kubernetes Deployment in production?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-btn" data-correct="false" data-explain="Direct cluster edits bypass review and can cause outages.">Run kubectl edit directly in prod</button>
+            <button type="button" class="btn quiz-btn" data-correct="true" data-explain="GitOps PRs give humans a diff to review before ArgoCD/Flux applies it.">Open a GitOps Pull Request for human approval</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
