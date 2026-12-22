@@ -1,9 +1,14 @@
-# ai-agent — Cloud & AI Engineering E-Learning Platform
+# ai-agent — Cloud & AI Engineering E-Learning & DevOps Agents
 
 This repository contains:
-1. **`react-elearning/`** — Interactive **React + Vite E-Learning Platform** (*Cloud & AI Engineering Academy*) for learning Python, Kubernetes, LLMs, RAG, AI Agents, LangGraph, MCP, and Interview Q&A.
-2. **`devops-ai-agent/`** — Reference Python DevOps AI Agent & MCP Server code (`agent.py`, `tools.py`, `mcp_server.py`, `Dockerfile`, `k8s-rbac.yaml`) for deploying into your own Kubernetes / cloud infrastructure.
-3. **`index.html` / `styles.css` / `app.js`** — Standalone static HTML version of the learning guide.
+1. **`react-elearning/`** — Interactive **React + Vite E-Learning Platform** (*Cloud & AI Engineering Academy*) deployed on Render.
+2. **`k8s-monitor-agent/`** — **Single-Purpose AI Agent** for Kubernetes monitoring (`monitor_agent.py`, `k8s_tools.py`, `Dockerfile`).
+3. **`agentic-devops-team/`** — **3-Role Agentic AI DevOps Team** orchestrated with LangGraph (`orchestrator.py`, `api.py`):
+   - **Role 1 (`pipeline_creator.py`)**: Generates CI/CD & Kubernetes manifests.
+   - **Role 2 (`pr_reviewer.py`)**: Audits diffs/YAML for security & best practices.
+   - **Role 3 (`k8s_monitor.py`)**: Checks cluster pod & event health before deployment.
+4. **`devops-ai-agent/`** — Alertmanager webhook & `FastMCP` Kubernetes server reference.
+5. **`index.html` / `styles.css` / `app.js`** — Standalone static HTML learning guide.
 
 ## Deploy E-Learning Website on Render
 
